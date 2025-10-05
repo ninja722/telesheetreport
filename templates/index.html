@@ -1,0 +1,41 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <title>telesheetreport - Connect</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>telesheetreport</h1>
+    <p>Connect your Telegram Bot and Google Sheet (uploads are temporary).</p>
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <ul class="flashes">
+        {% for m in messages %}
+          <li>{{ m }}</li>
+        {% endfor %}
+        </ul>
+      {% endif %}
+    {% endwith %}
+    <form method="POST" action="/connect" enctype="multipart/form-data">
+      <label>Telegram Bot Token</label><br>
+      <input name="telegram_token" required><br><br>
+
+      <label>Google Sheet URL</label><br>
+      <input name="sheet_url" required style="width: 80%"><br><br>
+
+      <label>Service Account JSON (upload)</label><br>
+      <input type="file" name="service_json" accept=".json" required><br><br>
+
+      <label>OpenAI API Key (optional)</label><br>
+      <input name="openai_key"><br><br>
+
+      <button type="submit">Connect & Start</button>
+    </form>
+
+    <hr>
+    <p><a href="/dashboard">Go to Dashboard</a></p>
+  </div>
+</body>
+</html>

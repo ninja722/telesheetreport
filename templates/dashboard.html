@@ -1,0 +1,40 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <title>telesheetreport - Dashboard</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Dashboard</h1>
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <ul class="flashes">
+        {% for m in messages %}
+          <li>{{ m }}</li>
+        {% endfor %}
+        </ul>
+      {% endif %}
+    {% endwith %}
+    <h3>Active Monitors</h3>
+    {% if monitors %}
+      <table>
+        <tr><th>Monitor ID</th><th>Sheet URL</th><th>Started</th><th>Actions</th></tr>
+        {% for id, info in monitors.items() %}
+          <tr>
+            <td>{{ id }}</td>
+            <td style="max-width:420px;overflow:hidden;text-overflow:ellipsis;">{{ info.sheet_url }}</td>
+            <td>{{ info.started }}</td>
+            <td><a href="/generate_pdf/{{ id }}">Download PDF</a></td>
+          </tr>
+        {% endfor %}
+      </table>
+    {% else %}
+      <p>No active monitors. <a href="/">Create one</a>.</p>
+    {% endif %}
+    <hr>
+    <p><a href="/">← Back</a></p>
+  </div>
+</body>
+</html>
